@@ -1,26 +1,21 @@
+// PH Art Design
+// Lógica responsável pelo funcionamento do carrinho.
 
-/*
- * PH Art Design
- * Lógica responsável pelo funcionamento do carrinho.
- */
 
 // Recupera os produtos armazenados no navegador.
 let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
 
 // ============================================== //
 
-/*
- * Salva o estado atual do carrinho no navegador.
- */
+// Salva o estado atual do carrinho no navegador.
+
 function salvarCarrinho() {
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
 }
 
 // ============================================== //
 
-/*
- * Exibe os produtos armazenados no carrinho.
- */
+// Exibe os produtos armazenados no carrinho.
 function renderizarCarrinho() {
     const listaCarrinho = document.getElementById("lista-carrinho");
 
@@ -84,9 +79,8 @@ function renderizarCarrinho() {
 
 // ============================================== //
 
-/*
- * Limpa o resumo e calcula os valores dos produtos selecionados.
- */
+// Limpa o resumo e calcula os valores dos produtos selecionados.
+
 function atualizarResumoCarrinho() {
     const itensResumo = document.getElementById("itens-resumo-carrinho");
     const subtotalElemento = document.getElementById("subtotal-carrinho");
@@ -138,9 +132,8 @@ function atualizarResumoCarrinho() {
 
 // ============================================== //
 
-/*
- * Detecta alterações nas caixas de seleção dos produtos.
- */
+// Detecta alterações nas caixas de seleção dos produtos.
+
 function configurarSelecaoProdutos() {
     const listaCarrinho = document.getElementById("lista-carrinho");
 
@@ -153,9 +146,8 @@ function configurarSelecaoProdutos() {
 
 // ============================================== //
 
-/*
- * Configura a remoção de produtos do carrinho.
- */
+// Configura a remoção de produtos do carrinho.
+
 function configurarRemocaoProdutos() {
     const listaCarrinho = document.getElementById("lista-carrinho");
 
@@ -187,9 +179,7 @@ function configurarRemocaoProdutos() {
 
 // ============================================== //
 
-/*
- * Inicializa o funcionamento do carrinho.
- */
+// Inicializa o funcionamento do carrinho.
 renderizarCarrinho();
 atualizarResumoCarrinho();
 configurarSelecaoProdutos();

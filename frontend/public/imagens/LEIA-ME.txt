@@ -1,0 +1,13 @@
+PH Art Design — imagens ilustrativas
+
+Estas dez imagens são materiais provisórios para testar a apresentação dos produtos.
+Elas não representam artes finais ou produtos reais do catálogo.
+
+Copie a pasta imagens para:
+frontend/public/imagens/
+
+Os caminhos podem então ser usados no catálogo, por exemplo:
+imagens/logo-mecanica.png
+
+Quando o banco de dados e o armazenamento definitivo de imagens forem implementados,
+os caminhos locais poderão ser substituídos pelas URLs retornadas pelo backend.

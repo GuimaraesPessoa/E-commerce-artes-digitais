@@ -951,3 +951,19 @@ input {
         gap: 25px 12px;
     }
 }
+
+/* Imagens dos cards de produtos */
+.imagem-arte img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Imagem exibida nos detalhes da arte */
+.imagem-detalhe img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
