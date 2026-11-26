@@ -1,7 +1,7 @@
 
 /*
  * PH Art Design
- * Arquivo responsável pelas interações da página inicial,
+ * Arquivo responsável pelas interações das páginas da loja,
  * pelos modais de artes e pelas telas de cadastro e login.
  */
 
@@ -113,46 +113,28 @@ const artes = {
 // FUNÇÕES GERAIS DOS MODAIS
 // ============================================== //
 
-// Abre um modal e atualiza seu estado de acessibilidade.
-
 function abrirModal(modal) {
-    if (!modal) {
-        return;
-    }
+    if (!modal) return;
 
     modal.classList.add("aberta");
     modal.setAttribute("aria-hidden", "false");
 }
 
-// Fecha um modal e atualiza seu estado de acessibilidade.
-
 function fecharModal(modal) {
-    if (!modal) {
-        return;
-    }
+    if (!modal) return;
 
     modal.classList.remove("aberta");
     modal.setAttribute("aria-hidden", "true");
-}
-
-// Fecha o modal de detalhes da arte.
-
-function fecharDetalhes() {
-    fecharModal(modalArte);
 }
 
 // ============================================== //
 // DETALHES DAS ARTES
 // ============================================== //
 
-// Preenche e abre o modal com os dados da arte escolhida.
-function abrirDetalhes(id) {
+function abrirDetalhes(id, caminhoImagem) {
     const arte = artes[id];
 
-    // Interrompe a função caso o ID não exista no catálogo.
-    if (!arte) {
-        return;
-    }
+    if (!arte || !modalArte) return;
 
     arteSelecionadaId = Number(id);
 
@@ -160,48 +142,72 @@ function abrirDetalhes(id) {
     precoArte.textContent = `R$ ${arte.preco}`;
     descricaoArte.textContent = arte.descricao;
 
-    // O HTML atual utiliza um span como espaço reservado para a imagem.
-    imagemArte.src = `public/imagens/${arte.imagem}`;
+    // Aproveita o caminho da imagem do próprio card.
+    imagemArte.src = caminhoImagem;
     imagemArte.alt = arte.nome;
 
     abrirModal(modalArte);
 
-    fecharArte.focus();
+    if (fecharArte) {
+        fecharArte.focus();
+    }
+}
+
+function fecharDetalhes() {
+    fecharModal(modalArte);
 }
 
 // ============================================== //
 // CLIQUES NOS CARDS DE PRODUTOS
 // ============================================== //
 
-// Intercepta os links das artes para abrir o modal de detalhes.
+document.addEventListener("click", function (evento) {
+    const card = evento.target.closest(".card-arte");
 
-document.querySelectorAll(".card-arte").forEach(function (card) {
-    card.addEventListener("click", function (evento) {
-        evento.preventDefault();
+    if (!card || !modalArte) return;
 
-        const endereco = new URL(card.href);
-        const id = endereco.searchParams.get("id");
+    evento.preventDefault();
 
-        abrirDetalhes(id);
-    });
+    const endereco = new URL(card.href);
+    const id = endereco.searchParams.get("id");
+
+    const imagemCard = card.querySelector("img");
+
+    if (!imagemCard) return;
+
+    abrirDetalhes(id, imagemCard.src);
 });
+
 
 // ============================================== //
 // FECHAR MODAL DE DETALHES
 // ============================================== //
 
-fecharArte.addEventListener("click", fecharDetalhes);
+if (fecharArte) {
+    fecharArte.addEventListener("click", fecharDetalhes);
+}
 
-voltarLoja.addEventListener("click", function (evento) {
-    evento.preventDefault();
-    fecharDetalhes();
-});
-
-// Fecha o modal quando o usuário clica fora do conteúdo.
-
-modalArte.addEventListener("click", function (evento) {
-    if (evento.target === modalArte) {
+if (voltarLoja) {
+    voltarLoja.addEventListener("click", function (evento) {
+        evento.preventDefault();
         fecharDetalhes();
+    });
+}
+
+if (modalArte) {
+    modalArte.addEventListener("click", function (evento) {
+        if (evento.target === modalArte) {
+            fecharDetalhes();
+        }
+    });
+}
+
+// Fecha a sobreposição com a tecla ESC.
+document.addEventListener("keydown", function (evento) {
+    if (evento.key === "Escape") {
+        fecharDetalhes();
+        fecharModal(modalCadastro);
+        fecharModal(modalLogin);
     }
 });
 
@@ -209,103 +215,213 @@ modalArte.addEventListener("click", function (evento) {
 // ADICIONAR ARTE AO CARRINHO
 // ============================================== //
 
-adicionarCarrinho.addEventListener("click", function () {
-    const arte = artes[arteSelecionadaId];
+if (adicionarCarrinho) {
+    adicionarCarrinho.addEventListener("click", function () {
+        const arte = artes[arteSelecionadaId];
 
-    // Verifica se existe uma arte selecionada.
-    if (!arte) {
-        return;
-    }
+        if (!arte) return;
 
-    // Recupera o carrinho salvo no navegador.
-    const carrinho = JSON.parse(
-        localStorage.getItem("carrinho")
-    ) || [];
+        const carrinho = JSON.parse(
+            localStorage.getItem("carrinho")
+        ) || [];
 
-    // Verifica se a arte já está no carrinho.
-    const arteJaAdicionada = carrinho.some(function (produto) {
-        return produto.id === Number(arteSelecionadaId);
+        const arteJaAdicionada = carrinho.some(function (produto) {
+            return produto.id === Number(arteSelecionadaId);
+        });
+
+        if (arteJaAdicionada) {
+            alert("Esta arte já está no seu carrinho!");
+            return;
+        }
+
+        const preco = Number(arte.preco.replace(",", "."));
+
+        const produto = {
+            id: Number(arteSelecionadaId),
+            nome: arte.nome,
+            preco: preco,
+            imagem: `../public/imagens/${arte.imagem}`
+        };
+
+        carrinho.push(produto);
+
+        localStorage.setItem("carrinho", JSON.stringify(carrinho));
+
+        alert("Arte adicionada ao carrinho!");
+
+        fecharDetalhes();
     });
-
-    // Impede que a mesma arte seja adicionada novamente.
-    if (arteJaAdicionada) {
-        alert("Esta arte já está no seu carrinho!");
-        return;
-    }
-
-    // Converte o preço de texto para número.
-    const preco = Number(arte.preco.replace(",", "."));
-
-    // Monta o objeto que representa o produto no carrinho.
-    const produto = {
-        id: Number(arteSelecionadaId),
-        nome: arte.nome,
-        preco: preco,
-        imagem: `../public/imagens/${arte.imagem}`
-    };
-
-    // Adiciona o produto ao carrinho.
-    carrinho.push(produto);
-
-    // Salva a lista atualizada no navegador.
-    localStorage.setItem("carrinho", JSON.stringify(carrinho));
-
-    alert("Arte adicionada ao carrinho!");
-
-    fecharDetalhes();
-});
+}
 
 // ============================================== //
 // CADASTRO E LOGIN
 // ============================================== //
 
 // Abre o modal de cadastro.
-abrirCadastro.addEventListener("click", function (evento) {
-    evento.preventDefault();
+if (abrirCadastro) {
+    abrirCadastro.addEventListener("click", function (evento) {
+        evento.preventDefault();
 
-    fecharModal(modalLogin);
-    abrirModal(modalCadastro);
-});
+        fecharModal(modalLogin);
+        abrirModal(modalCadastro);
+    });
+}
 
 // Abre o modal de login.
-abrirLogin.addEventListener("click", function (evento) {
-    evento.preventDefault();
+if (abrirLogin) {
+    abrirLogin.addEventListener("click", function (evento) {
+        evento.preventDefault();
 
-    fecharModal(modalCadastro);
-    abrirModal(modalLogin);
-});
+        fecharModal(modalCadastro);
+        abrirModal(modalLogin);
+    });
+}
 
 // Alterna do cadastro para o login.
-irParaLogin.addEventListener("click", function (evento) {
-    evento.preventDefault();
+if (irParaLogin) {
+    irParaLogin.addEventListener("click", function (evento) {
+        evento.preventDefault();
 
-    fecharModal(modalCadastro);
-    abrirModal(modalLogin);
-});
+        fecharModal(modalCadastro);
+        abrirModal(modalLogin);
+    });
+}
 
 // Alterna do login para o cadastro.
-irParaCadastro.addEventListener("click", function (evento) {
-    evento.preventDefault();
+if (irParaCadastro) {
+    irParaCadastro.addEventListener("click", function (evento) {
+        evento.preventDefault();
 
-    fecharModal(modalLogin);
-    abrirModal(modalCadastro);
-});
+        fecharModal(modalLogin);
+        abrirModal(modalCadastro);
+    });
+}
 
 // ============================================== //
 // ENVIO DOS FORMULÁRIOS
 // ============================================== //
 
-// Cadastro provisório: ainda não envia dados a um servidor.
+if (formCadastro) {
+    formCadastro.addEventListener("submit", function (evento) {
+        evento.preventDefault();
 
-formCadastro.addEventListener("submit", function (evento) {
-    evento.preventDefault();
+        alert("O cadastro será implementado nas próximas etapas.");
+    });
+}
 
-    alert("O cadastro será implementado nas próximas etapas.");
-});
+if (formLogin) {
+    formLogin.addEventListener("submit", function (evento) {
+        evento.preventDefault();
 
-// Login provisório: ainda não verifica credenciais.
-formLogin.addEventListener("submit", function (evento) {
-    evento.preventDefault();
+        alert("O login será implementado nas próximas etapas.");
+    });
+}
 
-    alert("O login será implementado nas próximas etapas.");
-});
+
+// ============================================== //
+// PÁGINA DE CATEGORIAS
+// ============================================== //
+
+// Distribuição provisória das artes por categoria.
+
+const categorias = {
+    logos: {
+        nome: "Logos",
+        artes: [1, 3]
+    },
+
+    ilustracoes: {
+        nome: "Ilustrações",
+        artes: [4]
+    },
+
+    logotipos: {
+        nome: "Logotipos",
+        artes: [6, 9]
+    },
+
+    estampas: {
+        nome: "Estampas",
+        artes: [2, 7]
+    },
+
+    pacotes: {
+        nome: "Pacotes",
+        artes: [5, 10]
+    },
+
+    banners: {
+        nome: "Banners",
+        artes: [8]
+    }
+};
+
+// Identifica os elementos da página de categorias.
+
+const tituloCategoria = document.getElementById("titulo-categoria");
+const produtosCategoria = document.getElementById("produtos-categoria");
+
+// Verifica se estamos na página de categorias.
+
+if (tituloCategoria && produtosCategoria) {
+
+    // Recupera a categoria informada na URL.
+
+    const parametros = new URLSearchParams(window.location.search);
+    const categoriaSelecionada = parametros.get("categoria");
+
+    const categoria = categorias[categoriaSelecionada];
+
+    // Verifica se a categoria existe.
+
+    if (!categoria) {
+
+        tituloCategoria.textContent = "Categoria não encontrada";
+
+        produtosCategoria.innerHTML = `
+            <p>Não encontramos essa categoria.</p>
+        `;
+
+    } else {
+
+        // Atualiza o título da página.
+
+        tituloCategoria.textContent = categoria.nome;
+
+        // Percorre as artes pertencentes à categoria.
+
+        categoria.artes.forEach(function (id) {
+
+            const arte = artes[id];
+
+            if (!arte) return;
+
+            // Cria o card do produto.
+
+            const card = document.createElement("a");
+
+            card.href = `categoria.html?id=${id}`;
+            card.classList.add("card-arte");
+
+            card.innerHTML = `
+                <div class="imagem-arte">
+                    <img
+                        src="../public/imagens/${arte.imagem}"
+                        alt="${arte.nome}"
+                    >
+                </div>
+
+                <h3>${arte.nome}</h3>
+
+                <p>R$ ${arte.preco}</p>
+            `;
+
+            // Adiciona o card à grade.
+
+            produtosCategoria.appendChild(card);
+
+        });
+
+    }
+
+}

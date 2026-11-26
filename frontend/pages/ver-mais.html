@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ver mais artes | PH Art Design</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="cabecalho">
+        <a href="../index.html" class="logo">PH Art Design</a>
+
+        <form class="barra-pesquisa">
+            <input type="search" placeholder="Buscar produto...">
+            <button type="submit" aria-label="Pesquisar">
+                &#128269;
+            </button>
+        </form>
+
+        <nav class="navegacao">
+            <div class="links-conta">
+                <a href="../index.html" class="link-conta">
+                    Cadastrar
+                </a>
+
+                <span class="separador-conta">|</span>
+
+                <a href="../index.html" class="link-conta">
+                    Entrar
+                </a>
+            </div>
+
+            <a href="carrinho.html" class="link-carrinho">
+                Carrinho
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Apresentação -->
+        <section class="apresentacao">
+            <h1>Inspiração sem limites</h1>
+            <p>
+                Não sabe por onde começar? Dê uma olhada em tudo
+                o que criamos para você.
+            </p>
+        </section>
+
+        <!-- Categoria: Logos -->
+        <section class="secao-produtos" id="logos">
+            <h2>Logos</h2>
+
+            <div class="grade-produtos">
+
+                <a href="arte.html?id=1" class="card-arte">
+                    <div class="imagem-arte">
+                        <img src="../public/imagens/logo-mecanica.png"
+                             alt="Logo Mecânica">
+                    </div>
+                    <h3>Logo Mecânica</h3>
+                    <p>R$ 29,90</p>
+                </a>
+
+                <a href="arte.html?id=3" class="card-arte">
+                    <div class="imagem-arte">
+                        <img src="../public/imagens/logo-esportiva.png"
+                             alt="Logo Esportiva">
+                    </div>
+                    <h3>Logo Esportiva</h3>
+                    <p>R$ 34,90</p>
+                </a>
+
+                <a href="arte.html?id=6" class="card-arte">
+                    <div class="imagem-arte">
+                        <img src="../public/imagens/logo-minimalista.png"
+                             alt="Logo Minimalista">
+                    </div>
+                    <h3>Logo Minimalista</h3>
+                    <p>R$ 29,90</p>
+                </a>
+
+                <a href="arte.html?id=9" class="card-arte">
+                    <div class="imagem-arte">
+                        <img src="../public/imagens/logo-vintage.png"
+                             alt="Logo Vintage">
+                    </div>
+                    <h3>Logo Vintage</h3>
+                    <p>R$ 27,90</p>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Categoria: Ilustrações -->
+        <section class="secao-produtos" id="ilustracoes">
+            <h2>Ilustrações</h2>
+
+            <div class="grade-produtos">
+
+                <a href="arte.html?id=2" class="card-arte">
+                    <div class="imagem-arte">
+                        <img src="../public/imagens/estampa-urbana.png"
+                             alt="Estampa Urbana">
+                    </div>
+                    <h3>Estampa Urbana</h3>
+                    <p>R$ 24,90</p>
+                </a>
+
+                <a href="arte.html?id=4" class="card-arte">
+                    <div class="imagem-arte">
+                        <img src="../public/imagens/ilustracao-criativa.png"
+                             alt="Ilustração Criativa">
+                    </div>
+                    <h3>Ilustração Criativa</h3>
+                    <p>R$ 19,90</p>
+                </a>
+
+                <a href="arte.html?id=7" class="card-arte">
+                    <div class="imagem-arte">
+                        <img src="../public/imagens/estampa-tropical.png"
+                             alt="Estampa Tropical">
+                    </div>
+                    <h3>Estampa Tropical</h3>
+                    <p>R$ 22,90</p>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Categoria: Banners -->
+        <section class="secao-produtos" id="banners">
+            <h2>Banners</h2>
+
+            <div class="grade-produtos">
+
+                <a href="arte.html?id=5" class="card-arte">
+                    <div class="imagem-arte">
+                        <img src="../public/imagens/pack-banners.png"
+                             alt="Pack de Banners">
+                    </div>
+                    <h3>Pack de Banners</h3>
+                    <p>R$ 39,90</p>
+                </a>
+
+                <a href="arte.html?id=8" class="card-arte">
+                    <div class="imagem-arte">
+                        <img src="../public/imagens/banner-digital.png"
+                             alt="Banner Digital">
+                    </div>
+                    <h3>Banner Digital</h3>
+                    <p>R$ 17,90</p>
+                </a>
+
+                <a href="arte.html?id=10" class="card-arte">
+                    <div class="imagem-arte">
+                        <img src="../public/imagens/pack-criativo.png"
+                             alt="Pack Criativo">
+                    </div>
+                    <h3>Pack Criativo</h3>
+                    <p>R$ 44,90</p>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Sobreposição com os detalhes da arte -->
+    <div class="sobreposicao" id="modal-arte" aria-hidden="true">
+        <section class="modal-arte" role="dialog"
+            aria-modal="true" aria-labelledby="titulo-arte">
+
+            <button class="botao-fechar" id="fechar-arte"
+                type="button" aria-label="Fechar detalhes da arte">
+                &times;
+            </button>
+
+            <a href="#" class="voltar-loja" id="voltar-loja">
+                &larr; Voltar à loja
+            </a>
+
+            <div class="conteudo-modal-arte">
+                <div class="imagem-detalhe">
+                    <img id="imagem-arte-detalhe" src="" alt="">
+                </div>
+
+                <div class="informacoes-arte">
+                    <h2 id="titulo-arte">Logo Mecânica</h2>
+
+                    <p class="preco-arte" id="preco-arte">
+                        R$ 29,90
+                    </p>
+
+                    <p id="descricao-arte">
+                        Uma arte digital para dar identidade visual
+                        à sua marca ou ao seu projeto.
+                    </p>
+
+                    <button class="botao-carrinho" id="adicionar-carrinho"
+                        type="button">
+                        Adicionar ao carrinho
+                    </button>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="rodape">
+
+        <div>
+            <h2>PH Art Design</h2>
+            <p>Artes digitais para dar vida às suas ideias.</p>
+        </div>
+
+        <div>
+            <h3>Atendimento</h3>
+            <a href="#">Fale conosco</a>
+        </div>
+
+        <div>
+            <h3>Informações</h3>
+            <a href="#">Sobre a loja</a>
+        </div>
+
+        <div>
+            <h3>Compras</h3>
+            <a href="carrinho.html">Carrinho</a>
+        </div>
+
+    </footer>
+
+    <script src="../js/script.js"></script>
+
+</body>
+</html>

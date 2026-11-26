@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Categoria | PH Art Design</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="cabecalho">
+
+        <a href="../index.html" class="logo">
+            PH Art Design
+        </a>
+
+        <form class="barra-pesquisa">
+            <input type="search" placeholder="Buscar produto...">
+
+            <button type="submit" aria-label="Pesquisar">
+                &#128269;
+            </button>
+        </form>
+
+        <nav class="navegacao">
+
+            <div class="links-conta">
+                <a href="../index.html" class="link-conta">
+                    Cadastrar
+                </a>
+
+                <span class="separador-conta">|</span>
+
+                <a href="../index.html" class="link-conta">
+                    Entrar
+                </a>
+            </div>
+
+            <a href="carrinho.html" class="link-carrinho">
+                Carrinho
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- Apresentação -->
+        <section class="apresentacao">
+            <h1>Sua marca merece o melhor design</h1>
+
+            <p>
+                Navegue pelas opções e escolha a arte perfeita
+                para o seu momento.
+            </p>
+        </section>
+
+        <!-- Produtos da categoria -->
+        <section class="secao-produtos">
+
+            <h2 id="titulo-categoria">
+                Nome da categoria escolhida
+            </h2>
+
+            <div class="grade-produtos" id="produtos-categoria">
+
+                <!-- Os produtos serão inseridos pelo JavaScript -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Sobreposição com os detalhes da arte -->
+    <div class="sobreposicao" id="modal-arte" aria-hidden="true">
+
+        <section class="modal-arte" role="dialog"
+            aria-modal="true" aria-labelledby="titulo-arte">
+
+            <button class="botao-fechar" id="fechar-arte"
+                type="button" aria-label="Fechar detalhes da arte">
+                &times;
+            </button>
+
+            <a href="#" class="voltar-loja" id="voltar-loja">
+                &larr; Voltar à loja
+            </a>
+
+            <div class="conteudo-modal-arte">
+
+                <div class="imagem-detalhe">
+                    <img id="imagem-arte-detalhe" src="" alt="">
+                </div>
+
+                <div class="informacoes-arte">
+
+                    <h2 id="titulo-arte">Nome da arte</h2>
+
+                    <p class="preco-arte" id="preco-arte">
+                        R$ 0,00
+                    </p>
+
+                    <p id="descricao-arte">
+                        Descrição da arte.
+                    </p>
+
+                    <button class="botao-carrinho"
+                        id="adicionar-carrinho" type="button">
+                        Adicionar ao carrinho
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="rodape">
+
+        <div>
+            <h2>PH Art Design</h2>
+            <p>Artes digitais para dar vida às suas ideias.</p>
+        </div>
+
+        <div>
+            <h3>Atendimento</h3>
+            <a href="#">Fale conosco</a>
+        </div>
+
+        <div>
+            <h3>Informações</h3>
+            <a href="#">Sobre a loja</a>
+        </div>
+
+        <div>
+            <h3>Compras</h3>
+            <a href="carrinho.html">Carrinho</a>
+        </div>
+
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/script.js"></script>
+
+</body>
+</html>
